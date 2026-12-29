@@ -112,7 +112,7 @@
     "extras": {
       "type": "array",
       "uniqueItems": true,
-      "description": "Archivos a mano propios del hijo, además de los 6 (por ejemplo un adaptador propio en .agents/, que se conserva intacto). Admiten globs (*, ?, [..]) contra los archivos versionados: docs/**, *.code-workspace. ./pj check no los borra ni los revisa.",
+      "description": "Archivos a mano propios del hijo, además de los reservados del molde y de las zonas por defecto (CLAUDE.md, *.code-workspace, docs/*, issues/*, research/*). Por ejemplo un adaptador propio en .agents/ que se conserva intacto o GLOSSARY.md. Admiten globs (*, ?, [..]) contra los archivos versionados: cada patrón explícito debe matchear al menos un archivo. Solo los extras explícitos se excluyen de la búsqueda de referencias de otras plataformas.",
       "items": {
         "type": "string",
         "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[A-Za-z0-9._/*?\\[\\]-]+$",
