@@ -24,8 +24,22 @@ RESERVADOS = {
 }
 
 
+# Zonas propias que todo hijo puede versionar sin declararlas en extras:
+# (match opcional: si no hay archivos en la zona, no es error; nunca incluye RESERVADOS).
+ZONAS_HIJO = (
+    "CLAUDE.md",
+    "*.code-workspace",
+    "docs/*",
+    "issues/*",
+    "research/*",
+)
+
+
 def main():
-    ruta = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "proyecto.yml")
+    args = sys.argv[1:]
+    con_zonas = "--con-zonas" in args
+    posicionales = [a for a in args if a != "--con-zonas"]
+    ruta = pathlib.Path(posicionales[0] if posicionales else "proyecto.yml")
     doc = yaml.safe_load(ruta.read_text()) or {}
     raw = doc.get("extras") or []
     tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
@@ -51,6 +65,17 @@ def main():
             if f not in vistos:
                 vistos.add(f)
                 salida.append(f)
+
+    if con_zonas:
+        for pat in ZONAS_HIJO:
+            match = sorted(
+                f for f in tracked
+                if fnmatch.fnmatchcase(f, pat) and f not in RESERVADOS
+            )
+            for f in match:
+                if f not in vistos:
+                    vistos.add(f)
+                    salida.append(f)
     print("\n".join(salida))
 
 

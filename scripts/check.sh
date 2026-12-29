@@ -59,9 +59,10 @@ refs="$(git grep -nIiE 'grok ?bot|robert-flo/fleet|fleet/bots' -- . ':!scripts/c
 if [ -e .agents/grokbot.md ] && ! grep -qxF .agents/grokbot.md <<< "$extras"; then mal ".agents/grokbot.md no debe existir (salvo que esté en extras de proyecto.yml)"; fi
 
 if [ "$DEP" = 1 ]; then
-  # El hijo versiona solo sus archivos a mano (más .trio/, los handoffs de pj-trio y local.mk); todo lo demás viene de pj-template.
+  # El hijo versiona solo sus archivos a mano (más .trio/, los handoffs de pj-trio, local.mk y ZONAS_HIJO); todo lo demás viene de pj-template.
   permitidos=$'.github/workflows/pj-template.yml\n.gitignore\nAGENTS.md\nMakefile\nREADME.md\nlocal.mk\nonboarding.yml\npj\nproyecto.yml'
-  [ -n "$extras" ] && permitidos+=$'\n'"$extras"
+  extras_zonas="$("$PY" "$T/scripts/extras.py" --con-zonas proyecto.yml 2>/dev/null || printf '%s\n' "$extras")"
+  [ -n "$extras_zonas" ] && permitidos+=$'\n'"$extras_zonas"
   for x in $extras; do git ls-files --error-unmatch "$x" >/dev/null 2>&1 || mal "extras: $x no está versionado"; done
   extra="$({ git ls-files | grep -v '^\.trio/' || true; } | LC_ALL=C sort | LC_ALL=C comm -23 - <(echo "$permitidos" | LC_ALL=C sort))"
   [ -z "$extra" ] && ok "el hijo versiona solo $(git ls-files | wc -l) archivos a mano" || mal "archivos versionados que deberían venir de pj-template: $(echo $extra)"

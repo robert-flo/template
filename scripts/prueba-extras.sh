@@ -30,5 +30,39 @@ rechaza "literal sin versionar" 'NOEXISTE.md'
 rechaza "literal de pj-template" 'pj'
 rechaza "ruta con .." '../x'
 
+echo "prueba-extras: casos --con-zonas"
+mkdir -p "$tmp/zonas/docs" "$tmp/zonas/issues"
+cd "$tmp/zonas"; git init -q
+printf 'notas\n' > docs/nota.md
+printf 'iss\n' > issues/1.md
+printf 'c\n' > CLAUDE.md
+printf '{}\n' > demo.code-workspace
+printf 'x\n' > pj
+printf 'extras: []\n' > proyecto.yml
+git add -A; git add -f demo.code-workspace
+
+got="$("$PY" "$T/scripts/extras.py" --con-zonas proyecto.yml)"
+esperado=$'CLAUDE.md\ndemo.code-workspace\ndocs/nota.md\nissues/1.md'
+if [ "$got" = "$esperado" ]; then
+  ok "--con-zonas incluye zonas presentes, ignora research/ vacía y excluye reservados"; else
+  echo "  esperado: $(echo $esperado)"; echo "  obtenido: $(echo $got)"
+  mal "--con-zonas"; fi
+
+# Sin --con-zonas, extras: [] sigue devolviendo vacío y extras: explícito sigue siendo estricto.
+if [ -z "$("$PY" "$T/scripts/extras.py" proyecto.yml)" ]; then
+  ok "sin --con-zonas no agrega zonas implícitas"; else mal "sin --con-zonas"; fi
+printf 'extras:\n  - "research/*"\n' > proyecto.yml
+if "$PY" "$T/scripts/extras.py" --con-zonas proyecto.yml >/dev/null 2>&1; then
+  mal "--con-zonas aceptó glob explícito sin coincidencias"; else
+  ok "--con-zonas mantiene estricto extras: explícito"; fi
+
+# Zona que contiene un archivo reservado (p.ej. docs/pj) no lo expone si fuera reservado;
+# si se agrega un reservado en raíz nunca sale en --con-zonas.
+mkdir -p "$tmp/zonas_vacio"; cd "$tmp/zonas_vacio"; git init -q
+printf 'extras: []\n' > proyecto.yml; printf 'x\n' > README.md; git add -A
+if [ -z "$("$PY" "$T/scripts/extras.py" --con-zonas proyecto.yml)" ]; then
+  ok "--con-zonas con todas las zonas vacías no falla ni expone reservados"; else
+  mal "--con-zonas zonas vacías"; fi
+
 echo "prueba-extras: $fallas fallas"
 [ "$fallas" -eq 0 ]
