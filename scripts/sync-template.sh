@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Trae a este meta-repo hijo los archivos que manda pj-template y regenera.
-# Uso (desde la raíz del hijo): bash <tpl>/scripts/sync-template.sh <ruta-a-un-checkout-de-robert-flo/pj-template>
+# Uso (desde la raíz del hijo): bash <tpl>/scripts/sync-template.sh <ruta-a-un-checkout-de-robert-flo/template>
 # Lo corre el workflow reutilizable pj-sync.yml; también sirve a mano.
 set -euo pipefail
 PY="${PY:-$(bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../scripts/py.sh")}"; export PY

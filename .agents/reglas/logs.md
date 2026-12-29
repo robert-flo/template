@@ -1,6 +1,6 @@
 # Logs de instrucciones («console.log figurativo»)
 
-Vienen de `robert-flo/pj-template` y llegan por PR de sync; no se editan en el meta-repo hijo. Valen igual para PM, WK y RV, en agy y en Cursor.
+Vienen de `robert-flo/template` y llegan por PR de sync; no se editan en el meta-repo hijo. Valen igual para PM, WK y RV, en agy y en Cursor.
 
 LOGS: on
 

@@ -53,7 +53,7 @@ rm -rf "$TMP_DIR"
 
 ### Paso 2: Sincronizar `GPG_PRIVATE_KEY` y `GPG_PASSPHRASE`
 
-La llave viva y funcional ya existe en `robert-flo/ravn-trio-arch`. Se sincroniza de forma desatendida hacia el repo destino usando el script maestro:
+La llave viva y funcional ya existe en `robert-flo/aur-trio-arch`. Se sincroniza de forma desatendida hacia el repo destino usando el script maestro:
 
 ```bash
 # Si estás en el home repo (HR-CLAVIS):
@@ -61,7 +61,7 @@ La llave viva y funcional ya existe en `robert-flo/ravn-trio-arch`. Se sincroniz
 ```
 
 #### ¿Cómo opera internamente `sync-arch-package-secrets.sh`?
-1. Clona temporalmente `robert-flo/ravn-trio-arch`.
+1. Clona temporalmente `robert-flo/aur-trio-arch`.
 2. Crea una rama efímera `temp/sync-gpg-<timestamp>` con un workflow de un solo paso activado por `push`.
 3. Ofusca el `gh auth token` local con `tr 'A-Za-z' 'N-ZA-Mn-za-m'` (ROT13) para evitar bloqueos por parte de *GitHub Push Protection / Secret Scanning*.
 4. El runner de GitHub Actions toma `${{ secrets.GPG_PRIVATE_KEY }}` y `${{ secrets.GPG_PASSPHRASE }}` del repo origen y ejecuta `gh secret set` contra el repo destino.

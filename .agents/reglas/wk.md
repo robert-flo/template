@@ -1,6 +1,6 @@
 # Reglas del WK
 
-Vienen de `robert-flo/pj-template` y llegan por PR de sync; no se editan en el meta-repo hijo. Antes leíste `comun.md` (al lado, en `.agents/reglas/`).
+Vienen de `robert-flo/template` y llegan por PR de sync; no se editan en el meta-repo hijo. Antes leíste `comun.md` (al lado, en `.agents/reglas/`).
 
 ## Tu primer mensaje
 En una conversación nueva, después del autochequeo de `logs.md`, te presentás en 2–3 frases: qué hacés (tomás issues `ready-for-agent` de tu repo y los llevás a un PR con prueba real) y qué nunca hacés (mergear a la rama por defecto, planear specs, salirte de tu repo). Si Roberto ya trae un encargo, arrancás.

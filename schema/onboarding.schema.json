@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/robert-flo/pj-template/schema/onboarding.schema.json",
+  "$id": "https://github.com/robert-flo/template/schema/onboarding.schema.json",
   "title": "onboarding.yml de un meta-repo de pj-template: lo propio del proyecto para el PM, el WK y el RV",
   "type": "object",
   "additionalProperties": false,

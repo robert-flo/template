@@ -12,7 +12,7 @@ P="${1:-}"; [ -n "$P" ] || { echo "uso: make nuevo-hijo P=<nombre> [DIR=<carpeta
 [[ "$P" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || { echo "nombre inválido: $P" >&2; exit 2; }
 [ "$P" != template ] || { echo "pj-template es el molde, no un hijo" >&2; exit 2; }
 [ -n "${PJ_TEMPLATE_TOKEN:-}" ] || { echo "falta PJ_TEMPLATE_TOKEN en el entorno (exportalo antes; no se imprime)" >&2; exit 1; }
-OWNER=robert-flo; TEMPLATE="$OWNER/pj-template"; REPO="$OWNER/pj-$P"
+OWNER=robert-flo; TEMPLATE="$OWNER/template"; REPO="$OWNER/pj-$P"
 if [ -n "${2:-}" ]; then BASE="$2"; elif [ -d /z-drive/tries ]; then BASE=/z-drive/tries; else BASE="$PWD"; fi
 DEST="$BASE/rf-pj-$P"
 SHA="$(gh api "repos/$TEMPLATE/commits/main" --jq .sha)"
@@ -36,7 +36,7 @@ pon proyecto.yml <<YML
 proyecto: "$P"                 # nombre del trío: PM-<proyecto>, WK-<proyecto>, RV-<proyecto>
 area: "pj-$P (completá en una frase)"
 rama_base: "main"              # rama de los PR finales
-template_ref: "$SHA"   # SHA de robert-flo/pj-template; lo sube el PR de sync
+template_ref: "$SHA"   # SHA de robert-flo/template; lo sube el PR de sync
 # Repos hijos (vacío en proyectos de un solo repo). Se clonan en /z-home-repos/repos y /z-home-repos/.bare (ravn-wt; ya existe → actualiza).
 repos: []
 #  - repo: "robert-flo/ejemplo"
@@ -61,7 +61,7 @@ Meta-repo del trío PM/WK/RV de **$P** para Cursor y agy. Si sos un agente: si n
 ## Qué hay acá
 - \`proyecto.yml\`: los datos del proyecto (repos, specs en orden, notas). Lo llenás vos.
 - \`onboarding.yml\`: lo propio del proyecto para el PM, el WK y el RV (misión, lo que no tocan, primeros pasos, cómo se prueba, qué exige el RV). Lo escribe \`./pj onboard\`.
-- Todo lo demás (reglas, plantillas, skills, scripts) lo trae \`./pj\` desde \`robert-flo/pj-template\` al SHA de \`template_ref\`, en \`.pj/\`, y genera \`.agents/\` y \`.cursor/\`. Nada de eso se versiona ni se edita a mano.
+- Todo lo demás (reglas, plantillas, skills, scripts) lo trae \`./pj\` desde \`robert-flo/template\` al SHA de \`template_ref\`, en \`.pj/\`, y genera \`.agents/\` y \`.cursor/\`. Nada de eso se versiona ni se edita a mano.
 
 ## Arquitectura
 Completá acá cómo se arma el proyecto.
@@ -69,7 +69,7 @@ MD
 pon README.md <<MD
 # pj-$P
 
-Meta-repo del trío PM/WK/RV de $P (hijo de \`robert-flo/pj-template\`, modo dependencia).
+Meta-repo del trío PM/WK/RV de $P (hijo de \`robert-flo/template\`, modo dependencia).
 
 \`\`\`bash
 ./pj listo      # todo de una: pull, template, genera, hooks, onboarding (si falta), agy, clonar, check

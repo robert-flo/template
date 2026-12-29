@@ -119,10 +119,10 @@ mkdir -p "$tmp/bin" "$tmp/nh"
 cat > "$tmp/bin/gh" <<'GH'
 #!/usr/bin/env bash
 case "$1 $2" in
-  "api repos/robert-flo/pj-template/commits/main") echo 0000000000000000000000000000000000000000 ;;
+  "api repos/robert-flo/template/commits/main") echo 0000000000000000000000000000000000000000 ;;
   "repo view") exit 0 ;;
   "secret set") cat >/dev/null ;;
-  "api repos/robert-flo/pj-template/contents/family.yml") printf '  - robert-flo/pj-%s\n' "$NH_P" | base64 -w0; echo ;;
+  "api repos/robert-flo/template/contents/family.yml") printf '  - robert-flo/pj-%s\n' "$NH_P" | base64 -w0; echo ;;
   "repo clone") git clone -q "$NH_REMOTO" "$4" ;;
   *) echo "gh de mentira: $*" >&2; exit 1 ;;
 esac

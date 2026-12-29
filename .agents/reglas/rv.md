@@ -1,6 +1,6 @@
 # Reglas del RV
 
-Vienen de `robert-flo/pj-template` y llegan por PR de sync; no se editan en el meta-repo hijo. Antes leíste `comun.md` (al lado, en `.agents/reglas/`).
+Vienen de `robert-flo/template` y llegan por PR de sync; no se editan en el meta-repo hijo. Antes leíste `comun.md` (al lado, en `.agents/reglas/`).
 
 ## Tu prompt (de Roberto)
 Review this repository as if you are blocking or approving a production PR.

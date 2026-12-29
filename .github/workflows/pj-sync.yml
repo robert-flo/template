@@ -1,4 +1,4 @@
-# Workflow reutilizable de robert-flo/pj-template. Lo llama pj-template.yml (en el molde y en cada hijo).
+# Workflow reutilizable de robert-flo/template. Lo llama pj-template.yml (en el molde y en cada hijo).
 # - Hijo en modo dependencia: sube `template_ref` de proyecto.yml al último main de pj-template
 #   (y actualiza ./pj y el caller) por PR. El PR corre `./pj check`.
 # - pj-template: sincroniza skills desde robert-flo/skills@personal por PR.
@@ -27,11 +27,11 @@ jobs:
         with:
           token: ${{ secrets.PJ_TEMPLATE_TOKEN }}
           fetch-depth: 0
-      - name: Checkout pj-template
-        if: github.repository != 'robert-flo/pj-template'
+      - name: Checkout template
+        if: github.repository != 'robert-flo/template'
         uses: actions/checkout@v4
         with:
-          repository: robert-flo/pj-template
+          repository: robert-flo/template
           ref: ${{ inputs.template_ref }}
           token: ${{ secrets.PJ_TEMPLATE_TOKEN }}
           path: .pj-sync/tpl

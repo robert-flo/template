@@ -10,6 +10,6 @@ on:
     - cron: "17 10 * * *"   # 04:17 en El Salvador
 jobs:
   sync:
-    uses: robert-flo/pj-template/.github/workflows/pj-sync.yml@main
+    uses: robert-flo/template/.github/workflows/pj-sync.yml@main
     secrets:
       PJ_TEMPLATE_TOKEN: ${{ secrets.PJ_TEMPLATE_TOKEN }}

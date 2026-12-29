@@ -3,7 +3,7 @@
 Fecha: 2026-11-16 · Estado: aceptado
 
 ## Contexto
-`pj-trio` empezó como script de la workstation y pj-template describía su comportamiento a mano. Hoy sale del paquete `ravn-trio` de `[omarchy-personal]` (`/usr/bin/pj-trio`), con código en [robert-flo/ravn-trio](https://github.com/robert-flo/ravn-trio). Las dos descripciones se separaron: la regla de merge, de dónde sale `pj-trio` y el nombre de los worktrees del WK. Roberto decidió el 2026-11-16 que ravn-trio es la fuente de verdad del trío local.
+`pj-trio` empezó como script de la workstation y pj-template describía su comportamiento a mano. Hoy sale del paquete `ravn-trio` de `[omarchy-personal]` (`/usr/bin/pj-trio`), con código en [robert-flo/aur-trio](https://github.com/robert-flo/aur-trio). Las dos descripciones se separaron: la regla de merge, de dónde sale `pj-trio` y el nombre de los worktrees del WK. Roberto decidió el 2026-11-16 que ravn-trio es la fuente de verdad del trío local.
 
 ## Decisión
 - Cómo corre el trío en herdr (pestañas, nombres de agente, arranque del PM, handoffs en `.trio/`, worktrees del WK) se documenta solo en ravn-trio. pj-template lo enlaza y no lo copia.
@@ -12,5 +12,5 @@ Fecha: 2026-11-16 · Estado: aceptado
 
 ## Consecuencias
 - `docs/pj-template.md` §Trío en herdr y `.agents/reglas/wk.md` paso 3 enlazan ravn-trio. `.gitignore` ignora `*-wt-*/`.
-- [ravn-trio#23](https://github.com/robert-flo/ravn-trio/pull/23) alinea `trio-pm-prompt.md` con 0014 y agrega `--base`.
+- [ravn-trio#23](https://github.com/robert-flo/aur-trio/pull/23) alinea `trio-pm-prompt.md` con 0014 y agrega `--base`.
 - Los `.trio/README.md` de los hijos apuntan a ravn-trio, no a la workstation.

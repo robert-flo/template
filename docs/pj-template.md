@@ -1,6 +1,6 @@
 # Cómo funciona pj-template
 
-Este archivo vive en `robert-flo/pj-template`. Un hijo en modo dependencia lo tiene en `.pj/tpl/docs/pj-template.md` después de `./pj`.
+Este archivo vive en `robert-flo/template`. Un hijo en modo dependencia lo tiene en `.pj/tpl/docs/pj-template.md` después de `./pj`.
 
 ## Modo dependencia (el de los hijos nuevos)
 El hijo versiona solo **8 archivos**: `proyecto.yml`, `onboarding.yml` (el alma del trío, [ADR 0017](adr/0017-onboarding-del-trio.md)), `AGENTS.md`, `README.md`, `.gitignore`, `./pj`, `Makefile` (atajos a `./pj`, [ADR 0020](adr/0020-make-agy-pm.md) y [ADR 0024](adr/0024-convencion-simetrica-a-c-y-listo.md)) y `.github/workflows/pj-template.yml`. Todo lo demás llega como dependencia:
@@ -68,7 +68,7 @@ El workflow del hijo (`plantillas/hijo/pj-template.yml`) corre el sync en línea
 
 ## Trío en herdr (`pj-trio`)
 
-Cada meta-repo hijo tiene `.trio/` (con `.gitkeep` y `README.md`) para los handoffs del trío. Cada clave se versiona con `pj-trio publish-handoff` (rama `trio/<clave>`, PR squash a la default; no commit+push directo a la default — [ravn-trio#108](https://github.com/robert-flo/ravn-trio/issues/108)); `pj-trio close` reintenta el publish si quedó dirty. Se lanza con `pj-trio <proyecto> <ticket> --repo <miembro> [--kind <agy|cursor>]` (por defecto `agy`; `--kind cursor` para el orquestador en Cursor CLI, [ADR 0025](adr/0025-despacho-cursor-trio-efimero-herdr.md)), que viene del paquete `ravn-trio` de `[omarchy-personal]` (`/usr/bin/pj-trio`).
+Cada meta-repo hijo tiene `.trio/` (con `.gitkeep` y `README.md`) para los handoffs del trío. Cada clave se versiona con `pj-trio publish-handoff` (rama `trio/<clave>`, PR squash a la default; no commit+push directo a la default — [ravn-trio#108](https://github.com/robert-flo/aur-trio/issues/108)); `pj-trio close` reintenta el publish si quedó dirty. Se lanza con `pj-trio <proyecto> <ticket> --repo <miembro> [--kind <agy|cursor>]` (por defecto `agy`; `--kind cursor` para el orquestador en Cursor CLI, [ADR 0025](adr/0025-despacho-cursor-trio-efimero-herdr.md)), que viene del paquete `ravn-trio` de `[omarchy-personal]` (`/usr/bin/pj-trio`).
 
 Comandos diarios de flota (disponibles en el `Makefile` de cada Home Repo vía `make help`):
 - `make fleet` (`pj-trio fleet .`): estado real de cada trío (`vivo`, `sin-cuota`, `colgado`, `muerto`, `terminado`) cruzando `herdr`, `git` y `gh` (`ARGS="--activos --json --no-gh"`).
@@ -76,7 +76,7 @@ Comandos diarios de flota (disponibles en el `Makefile` de cada Home Repo vía `
 - `make watch ARGS="--loop"` (`pj-trio watch . --loop`): observa la flota en vivo y alerta con `notify-send` / `herdr notification show`.
 - Los tres llaman a `$(PJ_TRIO)`, que por defecto es `pj-trio` del `PATH` (`PJ_TRIO ?= pj-trio`). En una máquina sin `pj-trio` instalado se apunta a otro binario sin editar el `Makefile`: `make fleet PJ_TRIO=<ruta>` o `PJ_TRIO=<ruta> make fleet`.
 
-La fuente de verdad de cómo corre el trío (pestañas, arranque del PM, handoffs y worktrees del WK) es [robert-flo/ravn-trio](https://github.com/robert-flo/ravn-trio); acá no se duplica. Si algo choca, mandan `.agents/reglas/` y los ADR [0018](adr/0018-el-merge-es-el-de-fleet.md) (quién mergea qué, la regla de fleet) y [0027](adr/0027-topologia-centralizada-ravn-wt.md) (worktrees con `ravn-wt` en la raíz central `/z-home-repos`), y se corrige ravn-trio. [ravn-trio#23](https://github.com/robert-flo/ravn-trio/pull/23) alinea `trio-pm-prompt.md` con esa regla. Ver [ADR 0016](adr/0016-el-trio-en-herdr-vive-en-ravn-trio.md).
+La fuente de verdad de cómo corre el trío (pestañas, arranque del PM, handoffs y worktrees del WK) es [robert-flo/aur-trio](https://github.com/robert-flo/aur-trio); acá no se duplica. Si algo choca, mandan `.agents/reglas/` y los ADR [0018](adr/0018-el-merge-es-el-de-fleet.md) (quién mergea qué, la regla de fleet) y [0027](adr/0027-topologia-centralizada-ravn-wt.md) (worktrees con `ravn-wt` en la raíz central `/z-home-repos`), y se corrige ravn-trio. [ravn-trio#23](https://github.com/robert-flo/aur-trio/pull/23) alinea `trio-pm-prompt.md` con esa regla. Ver [ADR 0016](adr/0016-el-trio-en-herdr-vive-en-ravn-trio.md).
 
 ## Empaquetado Arch (`*-arch`) y canal `[omarchy-personal]`
 

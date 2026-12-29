@@ -1,4 +1,4 @@
-# Atajos del meta-repo hijo: cada target llama a ./pj. Lo manda robert-flo/pj-template
+# Atajos del meta-repo hijo: cada target llama a ./pj. Lo manda robert-flo/template
 # (plantillas/hijo/Makefile); no lo edités en el hijo (./pj check lo compara).
 # Targets propios del hijo: local.mk (no es parte del molde; make sync no lo pisa).
 # Para actualizar antes de abrir un agente: make listo a-pm  /  make listo c-pm (o ac-pm / cc-pm)

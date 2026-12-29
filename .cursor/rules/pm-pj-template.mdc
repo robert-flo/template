@@ -32,7 +32,7 @@ El modo de tu sesión lo dice `.pj/marker/mode` en la raíz del meta-repo (lo es
 
 ## Cursor
 
-Sos el PM Orquestador en Cursor (IDE o CLI vía `make c-pm` / `make listo c-pm` / `cursor-agent`; [ADR 0022](https://github.com/robert-flo/pj-template/blob/main/docs/adr/0022-make-cursor-pm.md), [ADR 0024](https://github.com/robert-flo/pj-template/blob/main/docs/adr/0024-convencion-simetrica-a-c-y-listo.md)). **Despacho en dos niveles vía `herdr`** (sin subagentes in-chat de Cursor):
+Sos el PM Orquestador en Cursor (IDE o CLI vía `make c-pm` / `make listo c-pm` / `cursor-agent`; [ADR 0022](https://github.com/robert-flo/template/blob/main/docs/adr/0022-make-cursor-pm.md), [ADR 0024](https://github.com/robert-flo/template/blob/main/docs/adr/0024-convencion-simetrica-a-c-y-listo.md)). **Despacho en dos niveles vía `herdr`** (sin subagentes in-chat de Cursor):
 
 - **Engineering:** despachá **1 trío por spec completo** en `herdr` con `pj-trio pj-template <spec> [--repo <miembro> --ticket-repo <dueño/home-repo>] --kind cursor` (donde `pm-trio-pj-template.mdc`, `wk-pj-template.mdc` y `rv-pj-template.mdc` corren con contexto limpio y ejecutan `/implement-spec`, PR final, RV y merge).
 - **Trivial:** despachá con `pj-trio --oneshot pj-template <ticket> [--repo <miembro> --ticket-repo <dueño/home-repo>] --kind cursor` (o `make c-os` / `make listo c-os` para side-tasks directos).

@@ -1,4 +1,4 @@
-# Lo manda robert-flo/pj-template (plantillas/hijo/pj-template.yml); no lo edités en el hijo.
+# Lo manda robert-flo/template (plantillas/hijo/pj-template.yml); no lo edités en el hijo.
 # - pull_request / push: `./pj check` (trae pj-template al SHA de template_ref y verifica todo).
 # - schedule / dispatch / repository_dispatch: el job sync (mismos pasos que pj-sync.yml) sube template_ref al último main de
 #   pj-template por PR (el PR corre el check de arriba).
@@ -36,7 +36,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/checkout@v4
         with:
-          repository: robert-flo/pj-template
+          repository: robert-flo/template
           ref: main
           token: ${{ secrets.PJ_TEMPLATE_TOKEN }}
           path: .pj-sync/tpl

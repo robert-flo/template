@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pj — arranque de un meta-repo hijo de robert-flo/pj-template (modo dependencia).
+# pj — arranque de un meta-repo hijo de robert-flo/template (modo dependencia).
 # Lo manda pj-template (plantillas/hijo/pj); no lo edités en el hijo.
 #   ./pj            trae pj-template al SHA de `template_ref` (proyecto.yml) en .pj/tpl y genera
 #                   .agents/ y .cursor/ (fichas, reglas, skills). Corrélo después de cada clone o pull.
@@ -231,11 +231,11 @@ if [ "${1:-}" = listo ] && [ -z "${PJ_LISTO_PULL:-}" ]; then
   else echo "pj: la rama no tiene upstream; salto el pull" >&2; fi
   PJ_LISTO_PULL=1 exec "$raiz/pj" "$@"
 fi
-tpl_url="https://github.com/robert-flo/pj-template.git"
+tpl_url="https://github.com/robert-flo/template.git"
 leer_ref(){
   local r
   r="$(sed -nE 's/^template_ref:[[:space:]]*["'\'']?([0-9a-f]{40})["'\'']?.*$/\1/p' proyecto.yml)"
-  [ -n "$r" ] || { echo "pj: proyecto.yml no tiene template_ref (SHA de 40 caracteres de robert-flo/pj-template)" >&2; exit 1; }
+  [ -n "$r" ] || { echo "pj: proyecto.yml no tiene template_ref (SHA de 40 caracteres de robert-flo/template)" >&2; exit 1; }
   printf '%s' "$r"
 }
 git_con_auth(){
@@ -253,7 +253,7 @@ fetch_tpl(){
   local r="$1"
   tpl="$raiz/.pj/tpl"
   if [ "$(git -C "$tpl" rev-parse HEAD 2>/dev/null || true)" != "$r" ]; then
-    echo "pj: trayendo robert-flo/pj-template@${r:0:12} en .pj/tpl"
+    echo "pj: trayendo robert-flo/template@${r:0:12} en .pj/tpl"
     mkdir -p "$tpl"; git -C "$tpl" init -q 2>/dev/null || true
     git_con_auth -C "$tpl" fetch -q --depth 1 "$tpl_url" "$r"
     git -C "$tpl" -c advice.detachedHead=false checkout -q --detach FETCH_HEAD

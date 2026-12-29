@@ -1,5 +1,5 @@
 # Skills por rol (filtro sobre skills-lock.json) y tools de agy.
-# Lo mantiene robert-flo/pj-template. Un hijo agrega skills con `skills_extra` en proyecto.yml.
+# Lo mantiene robert-flo/template. Un hijo agrega skills con `skills_extra` en proyecto.yml.
 skills:
   pm: [ro-restate-goals, ask-matt, grill-with-docs, to-spec, to-tickets, triage, wayfinder, prototype, setup-matt-pocock-skills, domain-modeling]
   wk: [ro-restate-goals, implement, implement-spec, tdd, code-review, diagnosing-bugs, pr, codebase-design]
